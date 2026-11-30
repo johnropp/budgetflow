@@ -39,7 +39,7 @@
 
     <!-- Top Navigation / Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
                     <i data-lucide="wallet" class="w-5 h-5"></i>
@@ -51,6 +51,7 @@
             </div>
 
             <!-- Main Actions -->
+            <div class="flex items-center gap-2">
                 <button onclick="openProfileModal('new')" title="New Budget Profile"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 rounded-xl transition">
                     <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
@@ -124,6 +125,72 @@
                 <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div id="overallProgressBar" class="progress-fill h-full bg-emerald-500 rounded-full" style="width: 0%"></div>
                 </div>
+            </div>
+        </section>
+
+        <!-- SINGLE FIXED MONTHLY EXPENSES CARD -->
+        <section aria-label="Fixed Monthly Expenses" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i data-lucide="repeat" class="w-4 h-4"></i>
+                        </span>
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Fixed Monthly Expenses</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Recurring monthly bills like your mortgage or Netflix. Their total reduces your monthly available spending.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 shrink-0">
+                    <div>
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Fixed Total / Mo</span>
+                        <span id="fixedExpensesTotal" class="font-display text-xl font-bold text-slate-900">$0.00</span>
+                    </div>
+                    <span class="h-8 w-px bg-slate-200"></span>
+                    <div>
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Items</span>
+                        <span id="fixedExpensesCount" class="font-display text-sm font-bold text-slate-700">0 bills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add / Edit Fixed Expense Form -->
+            <form id="fixedExpenseForm" onsubmit="handleSaveFixedExpense(event)" class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <input type="hidden" id="editingFixedId">
+                <div class="sm:col-span-6">
+                    <label for="fixedName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Fixed Expense Name</label>
+                    <input type="text" id="fixedName" required placeholder="e.g., Mortgage, Netflix, Internet"
+                        class="w-full px-3.5 py-2 text-sm font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
+                </div>
+                <div class="sm:col-span-4">
+                    <label for="fixedAmount" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Monthly Amount ($)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">$</span>
+                        <input type="number" id="fixedAmount" step="0.01" min="0.01" required placeholder="0.00"
+                            class="w-full pl-7 pr-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
+                    </div>
+                </div>
+                <div class="sm:col-span-2 flex items-end gap-1.5">
+                    <button type="submit" id="fixedSubmitBtn"
+                        class="w-full py-2 px-3 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition inline-flex items-center justify-center gap-1">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Add Bill</span>
+                    </button>
+                    <button type="button" id="fixedCancelEditBtn" onclick="cancelEditFixedExpense()" title="Cancel Edit"
+                        class="hidden py-2 px-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Fixed Expenses List -->
+            <div id="fixedExpensesList" class="mt-5 divide-y divide-slate-100 border border-slate-100 rounded-xl bg-slate-50/50">
+                <!-- Dynamically populated -->
+            </div>
+            <div id="emptyFixedExpensesState" class="hidden text-center py-6">
+                <p class="text-xs text-slate-400">No fixed monthly expenses added yet. Add recurring bills like your mortgage or Netflix above.</p>
             </div>
         </section>
 
@@ -208,7 +275,7 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
-        <p>BudgetFlow &bull; Saved locally in your browser. Share via template codes or deploy instantly.</p>
+        <p>BudgetFlow &bull; Synced with your account &bull; Share via template codes or deploy instantly.</p>
     </footer>
 
     <!-- ===================================================================== -->
@@ -432,7 +499,7 @@
             <div class="p-6 space-y-6 overflow-y-auto">
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">1. Export Your Category Setup</label>
-                    <p class="text-xs text-slate-500 mb-2">Copy this configuration code to share your exact categories and budget limits with your siblings (personal transactions are never included).</p>
+                    <p class="text-xs text-slate-500 mb-2">Copy this configuration code to share your exact categories, fixed bills, and budget limits (personal transactions are never included).</p>
                     <div class="flex gap-2">
                         <input type="text" id="exportTemplateText" readonly
                             class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl text-slate-600 focus:outline-none">
@@ -448,7 +515,7 @@
 
                 <div>
                     <label for="importTemplateText" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">2. Import Shared Template</label>
-                    <p class="text-xs text-slate-500 mb-2">Paste a shared template code from a sibling to instantly load their category setup into a new budget profile.</p>
+                    <p class="text-xs text-slate-500 mb-2">Paste a shared template code to instantly load its category setup and fixed bills into a new budget profile.</p>
                     <textarea id="importTemplateText" rows="3" placeholder="Paste template JSON string here..."
                         class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/30 transition"></textarea>
                     <button onclick="handleImportTemplate()"
@@ -521,9 +588,6 @@
     <!-- JAVASCRIPT LOGIC -->
     <!-- ===================================================================== -->
     <script>
-        
-        const STORAGE_KEY = 'budgetflow_data_v2';
-
         let appState = {
             activeProfileId: '',
             profiles: []
@@ -596,91 +660,61 @@
             }, 3000);
         }
 
-        // Initialize Default Data on First Visit (Single Profile, $0 Limits)
-                function createInitialSampleData() {
-                    const defaultProfileId = uid('prof');
-        
-                    return {
-                        activeProfileId: defaultProfileId,
-                        profiles: [
-                            {
-                                id: defaultProfileId,
-                                name: "Household Budget",
-                                categories: [
-                                    { id: uid('cat'), name: 'Groceries & Produce', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: false, carriedBalance: 0, color: 'emerald', icon: 'shopping-cart' },
-                                    { id: uid('cat'), name: 'Dining Out', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: false, carriedBalance: 0, color: 'amber', icon: 'utensils' },
-                                    { id: uid('cat'), name: 'Gas & Car', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: false, carriedBalance: 0, color: 'blue', icon: 'car' },
-                                    { id: uid('cat'), name: 'Travel & Getaways', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: true, carriedBalance: 0, color: 'cyan', icon: 'plane' },
-                                    { id: uid('cat'), name: 'Clothing & Wardrobe', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: true, carriedBalance: 0, color: 'violet', icon: 'shopping-bag' },
-                                    { id: uid('cat'), name: 'Car Insurance & Reg (Annual)', budget: 0, frequency: 'annual', targetTotal: 0, rollover: true, carriedBalance: 0, color: 'slate', icon: 'piggy-bank' }
-                                ],
-                                transactions: []
-                            }
-                        ]
-                    };
-                }
-        
-                // Helper: Normalize category properties for backwards compatibility
-                function normalizeCategory(cat) {
-                    const frequency = cat.frequency || 'monthly';
-                    const monthlyBudget = Number(cat.budget || 0);
-                    const months = frequency === 'annual' ? 12 : (frequency === 'semi-annual' ? 6 : 1);
-                    const targetTotal = Number(cat.targetTotal || (monthlyBudget * months));
-                    const rollover = frequency !== 'monthly' ? true : Boolean(cat.rollover);
-                    const carriedBalance = Number(cat.carriedBalance || 0);
-        
-                    return {
-                        ...cat,
-                        frequency,
-                        budget: monthlyBudget,
-                        targetTotal,
-                        rollover,
-                        carriedBalance
-                    };
-                }
-
-        // =====================================================================
-        // LOAD & SAVE STATE
-        // =====================================================================
-        // 1. Updated saveState to write directly to Firestore
-        async function saveState() {
-            const user = auth.currentUser;
-            if (!user) return; // Only save if a user is logged in
-            try {
-                // Save the global appState to the user's specific document
-                await setDoc(doc(db, "users", user.uid), appState);
-            } catch (e) {
-                console.error('Error saving to Firestore:', e);
-            }
+        function getFixedMonthlyTotal(profile) {
+            return (profile.fixedExpenses || []).reduce((sum, item) => sum + Number(item.amount || 0), 0);
         }
-        
-        // 2. Real-time database sync instead of a one-time loadState
-        function initializeRealtimeSync() {
-            onAuthStateChanged(auth, (user) => {
-                if (user) {
-                    // Listen to this user's document in real-time
-                    onSnapshot(doc(db, "users", user.uid), (docSnap) => {
-                        if (docSnap.exists()) {
-                            const parsed = docSnap.data();
-                            if (parsed && Array.isArray(parsed.profiles)) {
-                                parsed.profiles.forEach(p => {
-                                    p.categories = (p.categories || []).map(normalizeCategory);
-                                });
-                                appState = parsed;
-                            }
-                        } else {
-                            // New user: Seed initial sample data and save to cloud
-                            appState = createInitialSampleData();
-                            saveState();
-                        }
-                        renderAll();
-                    });
-                } else {
-                    // No user is logged in yet.
-                    console.log("No user signed in.");
-                    // (We will add a login screen trigger here next!)
-                }
-            });
+
+        // Initialize Default Data on First Visit (Single Profile, $0 Limits)
+        function createInitialSampleData() {
+            const defaultProfileId = uid('prof');
+
+            return {
+                activeProfileId: defaultProfileId,
+                profiles: [
+                    {
+                        id: defaultProfileId,
+                        name: "Household Budget",
+                        fixedExpenses: [],
+                        categories: [
+                            { id: uid('cat'), name: 'Groceries & Produce', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: false, carriedBalance: 0, color: 'emerald', icon: 'shopping-cart' },
+                            { id: uid('cat'), name: 'Dining Out', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: false, carriedBalance: 0, color: 'amber', icon: 'utensils' },
+                            { id: uid('cat'), name: 'Gas & Car', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: false, carriedBalance: 0, color: 'blue', icon: 'car' },
+                            { id: uid('cat'), name: 'Travel & Getaways', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: true, carriedBalance: 0, color: 'cyan', icon: 'plane' },
+                            { id: uid('cat'), name: 'Clothing & Wardrobe', budget: 0, frequency: 'monthly', targetTotal: 0, rollover: true, carriedBalance: 0, color: 'violet', icon: 'shopping-bag' },
+                            { id: uid('cat'), name: 'Car Insurance & Reg (Annual)', budget: 0, frequency: 'annual', targetTotal: 0, rollover: true, carriedBalance: 0, color: 'slate', icon: 'piggy-bank' }
+                        ],
+                        transactions: []
+                    }
+                ]
+            };
+        }
+
+        // Helper: Normalize category properties for backwards compatibility
+        function normalizeCategory(cat) {
+            const frequency = cat.frequency || 'monthly';
+            const monthlyBudget = Number(cat.budget || 0);
+            const months = frequency === 'annual' ? 12 : (frequency === 'semi-annual' ? 6 : 1);
+            const targetTotal = Number(cat.targetTotal || (monthlyBudget * months));
+            const rollover = frequency !== 'monthly' ? true : Boolean(cat.rollover);
+            const carriedBalance = Number(cat.carriedBalance || 0);
+
+            return {
+                ...cat,
+                frequency,
+                budget: monthlyBudget,
+                targetTotal,
+                rollover,
+                carriedBalance
+            };
+        }
+
+        function normalizeProfile(profile) {
+            return {
+                ...profile,
+                fixedExpenses: Array.isArray(profile.fixedExpenses) ? profile.fixedExpenses : [],
+                categories: (profile.categories || []).map(normalizeCategory),
+                transactions: Array.isArray(profile.transactions) ? profile.transactions : []
+            };
         }
 
         // =====================================================================
@@ -694,24 +728,6 @@
             document.getElementById('authModalDesc').textContent = isSignUpMode ? "Register to start tracking shared budgets" : "Please sign in to view and edit your budgets";
             document.getElementById('authSubmitBtn').textContent = isSignUpMode ? "Sign Up" : "Sign In";
             document.getElementById('authToggleBtn').textContent = isSignUpMode ? "Already have an account? Sign In" : "Need an account? Sign Up";
-        }
-        
-        async function handleAuthSubmit(e) {
-            e.preventDefault();
-            const email = document.getElementById('authEmail').value.trim();
-            const password = document.getElementById('authPassword').value;
-        
-            try {
-                if (isSignUpMode) {
-                    await createUserWithEmailAndPassword(auth, email, password);
-                    showToast("Account created successfully!");
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast("Welcome back!");
-                }
-            } catch (error) {
-                alert(error.message); // Displays sign-in or validation errors
-            }
         }
 
         // =====================================================================
@@ -731,7 +747,6 @@
             const profile = getActiveProfile();
             if (!profile) return;
 
-            // Safely update profile selector only if it exists in DOM
             const selector = document.getElementById('profileSelector');
             if (selector) {
                 selector.innerHTML = appState.profiles.map(p => `
@@ -740,6 +755,7 @@
             }
 
             renderSummary(profile);
+            renderFixedExpenses(profile);
             renderCategories(profile);
             renderTransactions();
             populateExpenseCategoryDropdown();
@@ -749,18 +765,27 @@
         function renderSummary(profile) {
             const totalMonthlyAllotment = profile.categories.reduce((sum, cat) => sum + Number(cat.budget || 0), 0);
             const totalCarriedRollover = profile.categories.reduce((sum, cat) => sum + Number(cat.carriedBalance || 0), 0);
-            const totalAvailable = totalMonthlyAllotment + totalCarriedRollover;
+            const grossCategoryPool = totalMonthlyAllotment + totalCarriedRollover;
 
-            const totalSpent = profile.transactions.reduce((sum, tx) => sum + Number(tx.amount || 0), 0);
-            const remaining = totalAvailable - totalSpent;
+            // Fixed monthly expenses reduce total available spending per month
+            const fixedMonthlyTotal = getFixedMonthlyTotal(profile);
+            const netAvailableSpending = grossCategoryPool - fixedMonthlyTotal;
 
-            document.getElementById('summaryBudgeted').textContent = formatMoney(totalAvailable);
-            document.getElementById('summaryCategoryCount').textContent = totalCarriedRollover > 0
-                ? `${formatMoney(totalMonthlyAllotment)}/mo + ${formatMoney(totalCarriedRollover)} rollover`
-                : `Across ${profile.categories.length} ${profile.categories.length === 1 ? 'category' : 'categories'}`;
+            const variableSpent = profile.transactions.reduce((sum, tx) => sum + Number(tx.amount || 0), 0);
+            const totalCommittedAndSpent = fixedMonthlyTotal + variableSpent;
+            const remaining = grossCategoryPool - totalCommittedAndSpent;
 
-            document.getElementById('summarySpent').textContent = formatMoney(totalSpent);
-            document.getElementById('summaryTransactionCount').textContent = `${profile.transactions.length} ${profile.transactions.length === 1 ? 'expense' : 'expenses'} logged`;
+            document.getElementById('summaryBudgeted').textContent = formatMoney(netAvailableSpending);
+            document.getElementById('summaryCategoryCount').textContent = fixedMonthlyTotal > 0
+                ? `${formatMoney(grossCategoryPool)} pool − ${formatMoney(fixedMonthlyTotal)} fixed`
+                : (totalCarriedRollover > 0
+                    ? `${formatMoney(totalMonthlyAllotment)}/mo + ${formatMoney(totalCarriedRollover)} rollover`
+                    : `Across ${profile.categories.length} ${profile.categories.length === 1 ? 'category' : 'categories'}`);
+
+            document.getElementById('summarySpent').textContent = formatMoney(totalCommittedAndSpent);
+            document.getElementById('summaryTransactionCount').textContent = fixedMonthlyTotal > 0
+                ? `${profile.transactions.length} logged + ${formatMoney(fixedMonthlyTotal)} fixed`
+                : `${profile.transactions.length} ${profile.transactions.length === 1 ? 'expense' : 'expenses'} logged`;
 
             const remainingEl = document.getElementById('summaryRemaining');
             const statusTextEl = document.getElementById('summaryStatusText');
@@ -771,17 +796,17 @@
             if (remaining < 0) {
                 remainingEl.className = 'font-display text-2xl sm:text-3xl font-bold text-rose-600 mt-1';
                 statusTextEl.className = 'text-xs text-rose-600 font-medium mt-1';
-                statusTextEl.textContent = `${formatMoney(Math.abs(remaining))} over total available`;
+                statusTextEl.textContent = `${formatMoney(Math.abs(remaining))} over available spending`;
                 iconBoxEl.className = 'w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0';
             } else {
                 remainingEl.className = 'font-display text-2xl sm:text-3xl font-bold text-emerald-600 mt-1';
                 statusTextEl.className = 'text-xs text-emerald-600 font-medium mt-1';
-                statusTextEl.textContent = totalAvailable > 0 ? 'Available across all categories' : 'Set category limits to begin';
+                statusTextEl.textContent = grossCategoryPool > 0 ? 'Available after fixed bills & spending' : 'Set category limits or fixed bills to begin';
                 iconBoxEl.className = 'w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0';
             }
 
             // Overall Progress Bar
-            const pct = totalAvailable > 0 ? Math.round((totalSpent / totalAvailable) * 100) : 0;
+            const pct = grossCategoryPool > 0 ? Math.round((totalCommittedAndSpent / grossCategoryPool) * 100) : 0;
             const clampedPct = Math.min(100, Math.max(0, pct));
             const barEl = document.getElementById('overallProgressBar');
             document.getElementById('overallPercentLabel').textContent = `${pct}% used`;
@@ -794,6 +819,118 @@
             } else {
                 barEl.className = 'progress-fill h-full bg-emerald-500 rounded-full';
             }
+        }
+
+        // Fixed Monthly Expenses Rendering & CRUD
+        function renderFixedExpenses(profile) {
+            const fixedList = profile.fixedExpenses || [];
+            const fixedTotal = getFixedMonthlyTotal(profile);
+            const listEl = document.getElementById('fixedExpensesList');
+            const emptyEl = document.getElementById('emptyFixedExpensesState');
+
+            document.getElementById('fixedExpensesTotal').textContent = formatMoney(fixedTotal);
+            document.getElementById('fixedExpensesCount').textContent =
+                `${fixedList.length} ${fixedList.length === 1 ? 'bill' : 'bills'}`;
+
+            if (fixedList.length === 0) {
+                listEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            listEl.classList.remove('hidden');
+            emptyEl.classList.add('hidden');
+
+            listEl.innerHTML = fixedList.map(item => `
+                <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-white transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+                        <span class="text-sm font-semibold text-slate-800 truncate">${escapeHTML(item.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <span class="font-display text-sm font-bold text-slate-900">${formatMoney(item.amount)}/mo</span>
+                        <button onclick="startEditFixedExpense('${item.id}')" title="Edit Fixed Expense"
+                            class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteFixedExpense('${item.id}')" title="Delete Fixed Expense"
+                            class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleSaveFixedExpense(e) {
+            e.preventDefault();
+            const profile = getActiveProfile();
+            if (!profile) return;
+
+            profile.fixedExpenses = profile.fixedExpenses || [];
+            const editId = document.getElementById('editingFixedId').value;
+            const name = document.getElementById('fixedName').value.trim();
+            const amount = parseFloat(document.getElementById('fixedAmount').value);
+
+            if (!name || isNaN(amount) || amount <= 0) return;
+
+            const roundedAmount = Math.round(amount * 100) / 100;
+
+            if (editId) {
+                const existing = profile.fixedExpenses.find(f => f.id === editId);
+                if (existing) {
+                    existing.name = name;
+                    existing.amount = roundedAmount;
+                }
+                showToast(`Updated fixed expense "${name}"`);
+            } else {
+                profile.fixedExpenses.push({
+                    id: uid('fix'),
+                    name,
+                    amount: roundedAmount
+                });
+                showToast(`Added "${name}" (${formatMoney(roundedAmount)}/mo)`);
+            }
+
+            saveState();
+            cancelEditFixedExpense();
+            renderAll();
+        }
+
+        function startEditFixedExpense(id) {
+            const profile = getActiveProfile();
+            const item = (profile.fixedExpenses || []).find(f => f.id === id);
+            if (!item) return;
+
+            document.getElementById('editingFixedId').value = item.id;
+            document.getElementById('fixedName').value = item.name;
+            document.getElementById('fixedAmount').value = item.amount;
+            document.getElementById('fixedSubmitBtn').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Save</span>`;
+            document.getElementById('fixedCancelEditBtn').classList.remove('hidden');
+            lucide.createIcons();
+            document.getElementById('fixedName').focus();
+        }
+
+        function cancelEditFixedExpense() {
+            document.getElementById('fixedExpenseForm').reset();
+            document.getElementById('editingFixedId').value = '';
+            document.getElementById('fixedSubmitBtn').innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i><span>Add Bill</span>`;
+            document.getElementById('fixedCancelEditBtn').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function deleteFixedExpense(id) {
+            const profile = getActiveProfile();
+            if (!profile) return;
+
+            const target = (profile.fixedExpenses || []).find(f => f.id === id);
+            profile.fixedExpenses = (profile.fixedExpenses || []).filter(f => f.id !== id);
+            if (document.getElementById('editingFixedId').value === id) {
+                cancelEditFixedExpense();
+            }
+            saveState();
+            renderAll();
+            showToast(target ? `Removed "${target.name}"` : 'Fixed expense removed');
         }
 
         function renderCategories(profile) {
@@ -966,11 +1103,12 @@
         // Profile Management
         function switchProfile(profileId) {
             appState.activeProfileId = profileId;
+            cancelEditFixedExpense();
             saveState();
             renderAll();
         }
 
-        function openProfileModal(mode) {
+        function openProfileModal() {
             document.getElementById('editingProfileId').value = '';
             document.getElementById('profileName').value = '';
             document.getElementById('presetTemplateContainer').classList.remove('hidden');
@@ -996,6 +1134,7 @@
             appState.profiles.push({
                 id: newId,
                 name: name,
+                fixedExpenses: [],
                 categories: templateCategories,
                 transactions: []
             });
@@ -1100,7 +1239,6 @@
         }
 
         function renderPickers() {
-            // Color Picker
             const colorGroup = document.getElementById('colorPickerGroup');
             colorGroup.innerHTML = CATEGORY_COLORS.map(c => `
                 <button type="button" onclick="selectCategoryColor('${c.id}')"
@@ -1109,7 +1247,6 @@
                 </button>
             `).join('');
 
-            // Icon Picker
             const iconGroup = document.getElementById('iconPickerGroup');
             iconGroup.innerHTML = CATEGORY_ICONS.map(iconName => `
                 <button type="button" onclick="selectCategoryIcon('${iconName}')"
@@ -1314,6 +1451,7 @@
                 <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4 mt-2">
                     <li>Standard monthly categories reset to $0 spent.</li>
                     <li>Rollover & Sinking Fund categories carry their unused balances forward and add next month's allotment.</li>
+                    <li>Fixed monthly expenses (${formatMoney(getFixedMonthlyTotal(profile))}/mo) stay in place.</li>
                     <li>Logged transaction history for the month is cleared.</li>
                 </ul>
                 ${rolloverSummaryLines.length > 0 ? `
@@ -1355,6 +1493,10 @@
             const profile = getActiveProfile();
             const exportPayload = {
                 templateName: profile.name,
+                fixedExpenses: (profile.fixedExpenses || []).map(f => ({
+                    name: f.name,
+                    amount: Number(f.amount || 0)
+                })),
                 categories: profile.categories.map(rawCat => {
                     const c = normalizeCategory(rawCat);
                     return {
@@ -1397,6 +1539,13 @@
                 const importedProfile = {
                     id: uid('prof'),
                     name: parsed.templateName ? `${parsed.templateName} (Shared)` : 'Shared Family Budget',
+                    fixedExpenses: Array.isArray(parsed.fixedExpenses)
+                        ? parsed.fixedExpenses.map((f, idx) => ({
+                            id: uid('fix'),
+                            name: String(f.name || `Fixed Bill ${idx + 1}`),
+                            amount: Math.max(0, Number(f.amount) || 0)
+                        }))
+                        : [],
                     categories: parsed.categories.map((c, idx) => {
                         const frequency = ['monthly', 'semi-annual', 'annual'].includes(c.frequency) ? c.frequency : 'monthly';
                         const budget = Math.max(1, Number(c.budget) || 100);
@@ -1405,7 +1554,7 @@
                             id: uid('cat'),
                             name: String(c.name || `Category ${idx + 1}`),
                             budget,
-                        frequency,
+                            frequency,
                             targetTotal: Number(c.targetTotal) || (budget * months),
                             rollover: frequency !== 'monthly' ? true : Boolean(c.rollover),
                             carriedBalance: 0,
@@ -1474,8 +1623,9 @@
             if (navigator.storage && navigator.storage.persist) {
                 navigator.storage.persist().catch(() => {});
             }
-            // Swap loadState() for real-time sync
-            initializeRealtimeSync(); 
+            if (typeof window.initializeRealtimeSync === 'function') {
+                window.initializeRealtimeSync();
+            }
         });
 
         // Bind functions to window so HTML inline onclick events still work
@@ -1491,20 +1641,22 @@
         window.handleSaveCategory = handleSaveCategory;
         window.handleSaveProfile = handleSaveProfile;
         window.handleImportTemplate = handleImportTemplate;
+        window.handleSaveFixedExpense = handleSaveFixedExpense;
+        window.startEditFixedExpense = startEditFixedExpense;
+        window.cancelEditFixedExpense = cancelEditFixedExpense;
+        window.deleteFixedExpense = deleteFixedExpense;
         window.toggleAuthMode = toggleAuthMode;
-        window.handleAuthSubmit = handleAuthSubmit;
         window.openModal = openModal;
         window.closeModal = closeModal;
-
-
     </script>
-<!-- FIREBASE MODULE SCRIPT-->
+
+    <!-- FIREBASE MODULE SCRIPT-->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-      
+
         const firebaseConfig = {
             apiKey: "AIzaSyB3HJRR1mXxo6BNYC8JKtzhN6BvGIINQwM",
             authDomain: "simplebudgetflow.firebaseapp.com",
@@ -1514,17 +1666,15 @@
             appId: "1:230059890593:web:b639e55131f261f0639de0",
             measurementId: "G-77639WVNZY"
         };
-      
+
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Expose Firebase auth and db globally so the main script can use them
         window.auth = auth;
         window.db = db;
 
-        // Real-time database sync & Auth Listener
         window.initializeRealtimeSync = function() {
             onAuthStateChanged(auth, (user) => {
                 if (user) {
@@ -1533,9 +1683,7 @@
                         if (docSnap.exists()) {
                             const parsed = docSnap.data();
                             if (parsed && Array.isArray(parsed.profiles)) {
-                                parsed.profiles.forEach(p => {
-                                    p.categories = (p.categories || []).map(normalizeCategory);
-                                });
+                                parsed.profiles = parsed.profiles.map(normalizeProfile);
                                 appState = parsed;
                             }
                         } else {
@@ -1560,24 +1708,13 @@
             }
         };
 
-        // Also expose auth methods for your form submit handler
         window.handleAuthSubmit = async function(e) {
             e.preventDefault();
             const email = document.getElementById('authEmail').value.trim();
             const password = document.getElementById('authPassword').value;
-        
+
             try {
                 if (isSignUpMode) {
                     await createUserWithEmailAndPassword(auth, email, password);
                     showToast("Account created successfully!");
                 } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast("Welcome back!");
-                }
-            } catch (error) {
-                alert(error.message);
-            }
-        };
-    </script>
-</body>
-</html>
