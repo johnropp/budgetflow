@@ -128,69 +128,7 @@
             </div>
         </section>
 
-        <!-- SINGLE FIXED MONTHLY EXPENSES CARD -->
-        <section aria-label="Fixed Monthly Expenses" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                            <i data-lucide="repeat" class="w-4 h-4"></i>
-                        </span>
-                        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Fixed Monthly Expenses</h2>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Recurring monthly bills like your mortgage or Netflix. Their total reduces your monthly available spending.
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-4 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 shrink-0">
-                    <div>
-                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Fixed Total / Mo</span>
-                        <span id="fixedExpensesTotal" class="font-display text-xl font-bold text-slate-900">$0.00</span>
-                    </div>
-                    <span class="h-8 w-px bg-slate-200"></span>
-                    <div>
-                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Items</span>
-                        <span id="fixedExpensesCount" class="font-display text-sm font-bold text-slate-700">0 bills</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Add / Edit Fixed Expense Form -->
-            <form id="fixedExpenseForm" onsubmit="handleSaveFixedExpense(event)" class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <input type="hidden" id="editingFixedId">
-                <div class="sm:col-span-6">
-                    <label for="fixedName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Fixed Expense Name</label>
-                    <input type="text" id="fixedName" required placeholder="e.g., Mortgage, Netflix, Internet"
-                        class="w-full px-3.5 py-2 text-sm font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
-                </div>
-                <div class="sm:col-span-4">
-                    <label for="fixedAmount" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Monthly Amount ($)</label>
-                    <div class="relative">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">$</span>
-                        <input type="number" id="fixedAmount" step="0.01" min="0.01" required placeholder="0.00"
-                            class="w-full pl-7 pr-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
-                    </div>
-                </div>
-                <div class="sm:col-span-2 flex items-end gap-1.5">
-                    <button type="submit" id="fixedSubmitBtn"
-                        class="w-full py-2 px-3 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition inline-flex items-center justify-center gap-1">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>Add Bill</span>
-                    </button>
-                    <button type="button" id="fixedCancelEditBtn" onclick="cancelEditFixedExpense()" title="Cancel Edit"
-                        class="hidden py-2 px-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Fixed Expenses List -->
-            <div id="fixedExpensesList" class="mt-5 divide-y divide-slate-100 border border-slate-100 rounded-xl bg-slate-50/50"></div>
-            <div id="emptyFixedExpensesState" class="hidden text-center py-6">
-                <p class="text-xs text-slate-400">No fixed monthly expenses added yet. Add recurring bills like your mortgage or Netflix above.</p>
-            </div>
-        </section>
+        
 
         <!-- Categories Section Header & Actions -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -262,6 +200,70 @@
 
             <div id="emptyTransactionsState" class="hidden text-center py-8">
                 <p class="text-xs text-slate-400">No transactions logged this month.</p>
+            </div>
+        </section>
+
+        <!-- SINGLE FIXED MONTHLY EXPENSES CARD -->
+        <section aria-label="Fixed Monthly Expenses" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i data-lucide="repeat" class="w-4 h-4"></i>
+                        </span>
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Fixed Monthly Expenses</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Recurring monthly bills like your mortgage or Netflix. Their total reduces your monthly available spending.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 shrink-0">
+                    <div>
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Fixed Total / Mo</span>
+                        <span id="fixedExpensesTotal" class="font-display text-xl font-bold text-slate-900">$0.00</span>
+                    </div>
+                    <span class="h-8 w-px bg-slate-200"></span>
+                    <div>
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Items</span>
+                        <span id="fixedExpensesCount" class="font-display text-sm font-bold text-slate-700">0 bills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add / Edit Fixed Expense Form -->
+            <form id="fixedExpenseForm" onsubmit="handleSaveFixedExpense(event)" class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <input type="hidden" id="editingFixedId">
+                <div class="sm:col-span-6">
+                    <label for="fixedName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Fixed Expense Name</label>
+                    <input type="text" id="fixedName" required placeholder="e.g., Mortgage, Netflix, Internet"
+                        class="w-full px-3.5 py-2 text-sm font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
+                </div>
+                <div class="sm:col-span-4">
+                    <label for="fixedAmount" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Monthly Amount ($)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">$</span>
+                        <input type="number" id="fixedAmount" step="0.01" min="0.01" required placeholder="0.00"
+                            class="w-full pl-7 pr-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition">
+                    </div>
+                </div>
+                <div class="sm:col-span-2 flex items-end gap-1.5">
+                    <button type="submit" id="fixedSubmitBtn"
+                        class="w-full py-2 px-3 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition inline-flex items-center justify-center gap-1">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Add Bill</span>
+                    </button>
+                    <button type="button" id="fixedCancelEditBtn" onclick="cancelEditFixedExpense()" title="Cancel Edit"
+                        class="hidden py-2 px-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Fixed Expenses List -->
+            <div id="fixedExpensesList" class="mt-5 divide-y divide-slate-100 border border-slate-100 rounded-xl bg-slate-50/50"></div>
+            <div id="emptyFixedExpensesState" class="hidden text-center py-6">
+                <p class="text-xs text-slate-400">No fixed monthly expenses added yet. Add recurring bills like your mortgage or Netflix above.</p>
             </div>
         </section>
     </main>
